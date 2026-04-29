@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Animal Earth</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="24" cy="24" r="22" fill="#0f172a"/>
+        <ellipse cx="24" cy="24" rx="22" ry="8" fill="none" stroke="#10b981" stroke-width="1.5" opacity="0.7"/>
+        <ellipse cx="24" cy="24" rx="8" ry="22" fill="none" stroke="#10b981" stroke-width="1.5" opacity="0.7"/>
+        <ellipse cx="24" cy="24" rx="22" ry="22" fill="none" stroke="#10b981" stroke-width="1.5" opacity="0.7"/>
+        <line x1="2" y1="24" x2="46" y2="24" stroke="#10b981" stroke-width="1.5" opacity="0.7"/>
+        <circle cx="32" cy="16" r="3" fill="#34d399"/>
+        <circle cx="32" cy="16" r="1.2" fill="#0f172a"/>
+      </svg>
+      <span class="brand-name">Animal Earth</span>
+    </div>
+
+    <div class="actions">
+      <button id="voice-btn" class="action-btn" aria-pressed="false" title="Activer la lecture vocale">
+        <svg class="icon-voice-off" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+        <svg class="icon-voice-on" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+        <span>Voix</span>
+      </button>
+      <div class="filter-wrapper">
+        <button id="filter-btn" class="action-btn" aria-haspopup="true" aria-expanded="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="18" x2="14" y2="18"/></svg>
+          <span>Filtrer</span>
+          <span id="filter-badge" class="hidden"></span>
+        </button>
+        <div id="filter-popover" class="hidden">
+          <button class="filter active" data-habitat="all">Tous les habitats</button>
+          <button class="filter" data-habitat="terre"><span class="dot dot-terre"></span> Terre</button>
+          <button class="filter" data-habitat="mer"><span class="dot dot-mer"></span> Mer</button>
+          <button class="filter" data-habitat="eau-douce"><span class="dot dot-eau-douce"></span> Eau douce</button>
+          <button class="filter" data-habitat="air"><span class="dot dot-air"></span> Air</button>
+        </div>
+      </div>
+      <button id="quiz-btn" class="action-btn primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>
+        <span>Quizz</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <div id="globe"></div>
+    <aside id="sidebar" class="hidden">
+      <button id="close-sidebar">✕</button>
+      <div id="animal-card"></div>
+    </aside>
+  </main>
+
+  <div id="loading">Chargement du globe…</div>
+
+  <div id="quiz-modal" class="hidden">
+    <div class="quiz-content">
+      <button id="close-quiz">✕</button>
+      <div id="quiz-body"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/globe.gl"></script>
+  <script src="app.js"></script>
+</body>
+</html>
